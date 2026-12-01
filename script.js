@@ -1,6 +1,11 @@
 (function () {
-    /* Contact form: paste your Formspree URL here (https://formspree.io/f/xxxxxxx) to make it live. */
-    var FORM_ENDPOINT = '';
+    /* ===== CONTACT FORM SETUP (pick ONE) =====
+       A) FORM_ENDPOINT = 'https://formspree.io/f/xxxxxxx'          (free account at formspree.io)
+          FORM_ENDPOINT = 'https://formsubmit.co/ajax/YOUR_EMAIL'   (no signup, confirm once by email)
+       B) FALLBACK_EMAIL = 'you@example.com'  -> opens the visitor's email app with the message filled in.
+       Leave both empty and the form honestly says it is not connected. */
+    var FORM_ENDPOINT = 'https://formspree.io/f/meagbbjj';
+    var FALLBACK_EMAIL = '';
 
     var header = document.querySelector('.header');
     var burger = document.querySelector('.burger');
@@ -59,6 +64,13 @@
         }
         if (form._gotcha.value) return;
         if (!FORM_ENDPOINT) {
+            if (FALLBACK_EMAIL) {
+                var body = 'Name: ' + form.name.value + '\nEmail: ' + form.email.value +
+                    '\nPlace: ' + (form.destination.value || '-') + '\nTravel month: ' + (form.date.value || '-') + '\n\n' + form.message.value;
+                location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Travel Time: message from ' + form.name.value) + '&body=' + encodeURIComponent(body);
+                say('ok', 'Opening your email app with your message ready. Just press Send there.');
+                return;
+            }
             say('err', 'This form is not connected to an inbox yet, so your message was not sent. Please use the portfolio contact page instead.');
             return;
         }
