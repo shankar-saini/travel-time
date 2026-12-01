@@ -128,7 +128,8 @@
     function show(p, trip) {
         var h = '<small>' + p.st + '</small><b class="nm">' + p.n + '</b><p>' + p.k + '</p><p class="best">Best time: ' + p.b + '</p>';
         if (trip) h += '<p class="trip">' + trip + '</p>';
-        h += '<p><a href="contact.html?place=' + encodeURIComponent(p.n) + '" style="color:#FFC857;text-decoration:underline;text-underline-offset:3px">Share an idea about ' + p.n + '</a></p>';
+        h += '<p><a href="contact.html?type=join&place=' + encodeURIComponent(p.n) + '" style="color:#FFC857;text-decoration:underline;text-underline-offset:3px">Want to go to ' + p.n + ' together? Message me</a></p>';
+        
         info.innerHTML = h;
         info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop');
         if (window.innerWidth < 980) info.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
