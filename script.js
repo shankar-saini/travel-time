@@ -41,6 +41,13 @@
     if (!form) return;
     var note = document.getElementById('note');
 
+    /* contact.html?type=join pre-selects what the visitor wants (ask, join, invite, idea, hello) */
+    try {
+        var TYPES = { ask: 'Ask about your next trip', join: 'Join one of your trips', invite: 'Invite you on my trip', idea: 'Share a trip idea', hello: 'Just say hello' };
+        var tp = new URLSearchParams(location.search).get('type');
+        if (tp && TYPES[tp] && form.intent) form.intent.value = TYPES[tp];
+    } catch (e) {}
+
     /* contact.html?place=Goa pre-selects the place. Places that are not in the list
        (the map game has more places than the form) go into the message instead. */
     try {
